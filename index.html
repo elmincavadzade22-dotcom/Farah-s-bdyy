@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для Фарах ✨</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #28143b 0%, #12091d 60%, #090510 100%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      animation: fadeIn 0.4s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.55;
+      color: #f3e8ff;
+      margin-bottom: 18px;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.28);
+      color: #fff;
+      font-size: 16px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    button, .file-label {
+      display: inline-block;
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff4d8d, #9b5de5);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    button:hover, .file-label:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #d8b4fe;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    .envelope {
+      font-size: 68px;
+      cursor: pointer;
+      margin: 14px auto;
+      display: inline-block;
+      transition: transform 0.25s ease;
+    }
+
+    .envelope:hover {
+      transform: scale(1.08);
+    }
+
+    .galaxy-box {
+      padding: 20px;
+      border-radius: 18px;
+      background: radial-gradient(circle, rgba(155, 93, 229, 0.35), rgba(255, 77, 141, 0.12), rgba(0, 0, 0, 0.3));
+      margin-bottom: 16px;
+    }
+
+    .photo-frame {
+      margin: 14px auto 18px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.35);
+      max-width: 340px;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .final-badge {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fbcfe8;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div id="screen-password" class="screen active">
+    <h1>Секретный вход ✨</h1>
+    <p>Введи пароль, чтобы открыть праздничный сюрприз.</p>
+    <input id="password-input" type="password" placeholder="Введи пароль..." autocomplete="off" />
+    <button id="password-btn" type="button">Открыть</button>
+    <div id="password-hint" class="hint">Подсказка: сюрприз</div>
+  </div>
+
+  <div id="screen-envelope" class="screen">
+    <h1>Для тебя конверт 💌</h1>
+    <p>Нажми на конверт, чтобы прочитать письмо.</p>
+    <div id="open-envelope" class="envelope" role="button" aria-label="Открыть конверт">✉️</div>
+  </div>
+
+  <div id="screen-letter" class="screen">
+    <h1>С днём рождения! 🌸</h1>
+    <p>Пусть каждый день приносит радость, тепло, улыбки и исполнение самых заветных желаний.</p>
+    <button id="to-galaxy-btn" type="button">Дальше</button>
+  </div>
+
+  <div id="screen-galaxy" class="screen">
+    <h1>Звёздное небо ✨</h1>
+    <div class="galaxy-box">
+      <p>Нажми кнопку ниже, чтобы увидеть финальное поздравление.</p>
+    </div>
+    <button id="to-final-btn" type="button">Нажми!</button>
+  </div>
+
+  <div id="screen-final" class="screen">
+    <h1>С днём рождения, Фарах! 🎉</h1>
+    <div class="photo-frame">
+      <img id="farah-photo" src="Farah.jpg" alt="Фарах — с днём рождения" />
+    </div>
+    <label class="file-label" for="custom-photo-input">Выбрать другое фото</label>
+    <input id="custom-photo-input" type="file" accept="image/*" />
+    <div id="photo-status" class="final-badge">Фарах — с днём рождения! 🌸</div>
+  </div>
+
+  <script>
+    (function () {
+      const CONFIG = {
+        password: "сюрприз",
+        photoUrl: "Farah.jpg",
+        fallbackSvg: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">' +
+          '<rect width="400" height="500" fill="#28143b"/>' +
+          '<circle cx="200" cy="180" r="70" fill="#f472b6" opacity="0.85"/>' +
+          '<path d="M90 420 C90 310, 310 310, 310 420 Z" fill="#c084fc" opacity="0.85"/>' +
+          '<text x="200" y="465" text-anchor="middle" fill="#ffffff" font-size="22" font-family="sans-serif">Фарах ✨</text>' +
+          '</svg>'
+        )
+      };
+
+      const screens = {
+        password: document.getElementById("screen-password"),
+        envelope: document.getElementById("screen-envelope"),
+        letter: document.getElementById("screen-letter"),
+        galaxy: document.getElementById("screen-galaxy"),
+        final: document.getElementById("screen-final")
+      };
+
+      function showScreen(name) {
+        Object.values(screens).forEach((el) => {
+          if (el) el.classList.remove("active");
+        });
+        if (screens[name]) {
+          screens[name].classList.add("active");
+        }
+      }
+
+      const passInput = document.getElementById("password-input");
+      const passBtn = document.getElementById("password-btn");
+      const passHint = document.getElementById("password-hint");
+
+      function checkPassword() {
+        const val = (passInput.value || "").trim().toLowerCase();
+        if (val === CONFIG.password.toLowerCase()) {
+          passHint.textContent = "";
+          showScreen("envelope");
+        } else {
+          passHint.textContent = "Неверный пароль — попробуй «сюрприз»";
+        }
+      }
+
+      passBtn.addEventListener("click", checkPassword);
+      passInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") checkPassword();
+      });
+
+      document.getElementById("open-envelope").addEventListener("click", () => {
+        showScreen("letter");
+      });
+
+      document.getElementById("to-galaxy-btn").addEventListener("click", () => {
+        showScreen("galaxy");
+      });
+
+      document.getElementById("to-final-btn").addEventListener("click", () => {
+        showScreen("final");
+      });
+
+      const photoEl = document.getElementById("farah-photo");
+      const statusEl = document.getElementById("photo-status");
+      const fileInput = document.getElementById("custom-photo-input");
+
+      photoEl.src = CONFIG.photoUrl;
+      photoEl.addEventListener("error", () => {
+        if (photoEl.src !== CONFIG.fallbackSvg) {
+          photoEl.src = CONFIG.fallbackSvg;
+          statusEl.textContent = "Загрузи Farah.jpg в репозиторий или выбери файл вручную";
+        }
+      });
+
+      photoEl.addEventListener("load", () => {
+        if (photoEl.src !== CONFIG.fallbackSvg) {
+          statusEl.textContent = "Фарах — с днём рождения! 🌸";
+        }
+      });
+
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          photoEl.src = ev.target.result;
+          statusEl.textContent = "Фарах — с днём рождения! 🌸";
+        };
+        reader.readAsDataURL(file);
+      });
+    })();
+  </script>
+</body>
+</html>
